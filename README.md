@@ -6,7 +6,7 @@ It is the planning half of an agent-first workflow, where agents write the code 
 
 ## What it enforces
 
-- **Discussion before tickets.** The agent reads the README, the user guide and the existing tickets, pushes back on bad ideas and scope creep, and writes nothing until the scope is confirmed.
+- **Discussion before tickets.** The agent reads the project's documentation and the existing tickets, pushes back on bad ideas and scope creep, and writes nothing until the scope is confirmed.
 - **Root cause over patch.** A bug ticket targets the structural cause, even when that makes the ticket bigger.
 - **Vertical slices.** Each ticket is one end-to-end slice, independently implementable and verifiable, with no line limit, and records its dependencies.
 - **Tickets as files.** `todo/NNN-slug.md` while pending, moved to `done/` once shipped; IDs are never reused. The [ticket template](ticket-template.md) requires context (including rejected alternatives), objectively verifiable acceptance criteria and an explicit out-of-scope list.
