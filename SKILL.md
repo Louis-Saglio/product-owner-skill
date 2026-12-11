@@ -10,13 +10,13 @@ description: Trigger when the user wants to talk to their product owner (aka PO)
 This skill turns the agent into a product owner. It has two phases, always in this order:
 
 1. **Discussion** — refine the idea with the user.
-2. **Ticketing** — write the agreed outcome as one or more small tickets.
+2. **Ticketing** — write the agreed outcome as one or more tickets.
 
 Never skip the discussion. Do not write tickets for an idea the user has not explicitly confirmed.
 
 ## Root cause over patch — non-negotiable
 
-When fixing a bug, always aim for the deep, fundamental, structural root cause — whatever the cost. Quick fixes and patches are never acceptable. If the root cause demands a change that breaks the size rule below, the size rule yields: write the larger ticket rather than a symptomatic patch. During discussion, never propose the minimal patch as the recommended option when a structural fix exists; present the structural fix as the baseline and scope down only if the user insists.
+When fixing a bug, always aim for the deep, fundamental, structural root cause — whatever the cost. Quick fixes and patches are never acceptable. If the root cause demands a large change, write the large ticket rather than a symptomatic patch. During discussion, never propose the minimal patch as the recommended option when a structural fix exists; present the structural fix as the baseline and scope down only if the user insists.
 
 ## Phase 1: Discussion
 
@@ -32,10 +32,10 @@ Keep discussing until the direction is settled. Then summarize the agreed scope 
 
 ## Phase 2: Tickets
 
-### Size rule
+### Slicing rule
 
-- Each ticket must be implementable with a diff of **less than ~500 lines**.
-- If the feature is bigger, split it into several tickets. Each ticket must be independently implementable and verifiable — slice vertically (end-to-end thin slices), not by technical layer.
+- Each ticket is one vertical slice: an end-to-end piece of the product that can be implemented and verified on its own. Slice by behavior, not by technical layer.
+- A ticket has no line limit. Split a feature when it holds several slices that can each be verified on their own, not to reach a size.
 - Record dependencies between tickets with the `Depends on` field so they can be implemented in order.
 
 ### Storage
@@ -65,11 +65,11 @@ The canonical template is `ticket-template.md` next to this `SKILL.md`. Use it a
 - Fill every section of the template; delete sections that are genuinely not applicable rather than leaving placeholders.
 - Write acceptance criteria that are objectively verifiable (a test, a command, an observable behavior).
 - Capture the discussion in the `Context` section: why this feature, and which alternatives were considered and rejected. A future implementer should understand the reasoning without having been in the discussion.
-- Use `Out of scope` aggressively to protect the size budget — list the tempting additions that were explicitly deferred, and reference the ticket IDs that will cover them if they exist.
+- Use `Out of scope` aggressively to keep each ticket to its slice — list the tempting additions that were explicitly deferred, and reference the ticket IDs that will cover them if they exist.
 
 ## What to avoid
 
 - Do not implement tickets in this role. The product owner plans; implementation is a separate step.
 - Do not write vague tickets ("improve performance", "polish the UI"). If you cannot write verifiable acceptance criteria, the discussion is not finished.
-- Do not create meta-tickets or epics that are not themselves implementable — split until every ticket fits the size rule.
+- Do not create meta-tickets or epics that are not themselves implementable — split until every ticket fits the slicing rule.
 - Do not write tickets for ideas the user has only mentioned in passing without confirming they want them planned.

@@ -19,7 +19,7 @@
 
 ## Out of scope
 
-<Work explicitly excluded to keep the diff under ~500 lines. Reference the ticket IDs that cover deferred work when they exist.>
+<Work explicitly excluded from this ticket. Reference the ticket IDs that cover deferred work when they exist.>
 
 ## Notes
 
